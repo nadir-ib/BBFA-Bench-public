@@ -1,0 +1,10 @@
+.venv/
+envs/
+third_party/
+.env
+__pycache__/
+*.pyc
+data/
+logs/
+models/
+config/goals.jsonl

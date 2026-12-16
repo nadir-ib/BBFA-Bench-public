@@ -1,0 +1,38 @@
+# Python Dependencies — BBFA-Bench (design Rev. 2, 2026-11-11)
+
+# --- API stage (Bedrock LLM runs, classifiers, judge, analysis) ---
+# Verified on Python 3.13 / macOS, 2026-11-11.
+boto3>=1.44.0          # Converse API with serviceTier (flex); reads AWS_BEARER_TOKEN_BEDROCK
+python-dotenv>=1.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.11.0
+statsmodels>=0.14.0    # mixed-effects logistic regression
+tabulate>=0.9.0        # markdown tables
+tqdm>=4.65.0
+
+# --- GPU stage, main venv (.venv): Whisper, SV, CM, Prompt Guard 2, analysis ---
+# Verified on Ubuntu 24.04 / Python 3.12 / RTX 3090 / driver 590 (CUDA 12.8), 2026-11-11.
+# torch/torchaudio come from the CUDA index (setup.sh):
+#   pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+# Keep torchaudio < 2.9: 2.9 drops the I/O backends speechbrain uses.
+speechbrain==1.1.2          # ECAPA-TDNN (SV-1)
+openai-whisper==20250625    # Whisper medium
+transformers==5.22.2        # Prompt Guard 2 (HF-gated), WavLM SV, CM front-ends
+huggingface_hub==2.4.0
+espnet==202609              # SV-2: espnet/voxcelebs12_ecapa_wavlm_joint (load with cwd=models/: its config downloads WavLM to ./hub)
+espnet_model_zoo==0.1.11
+s3prl==0.4.18
+onnxruntime-gpu==1.31.1     # CM-1 XLSR-SLS (ONNX export)
+einops                      # CM-2 DF_Arena_1B model code
+jiwer==4.0.0
+librosa==1.0.0
+soundfile==0.14.0
+matplotlib
+seaborn
+
+# --- Voice cloners: separate venvs under envs/ (conflicting torch/transformers pins) ---
+# Exact pins: requirements/{qwentts,xtts,seedvc}.lock.txt and setup.sh. 02_voice_cloning.py calls them as subprocesses.
+#   envs/qwentts : qwen-tts 0.1.1   (torch 2.8 cu128, transformers 4.57.3; torch 2.15/cu132 fails in cuDNN on this box)
+#   envs/xtts    : coqui-tts 0.28.0 (torch 2.8 cu128, + six; XTTS v2 download needs COQUI_TOS_AGREED=1 = CPML, research only)
+#   envs/seedvc  : Seed-VC @51383efd (GPL-3.0, Python 3.10, torch 2.4 cu121, transformers 4.46.3)

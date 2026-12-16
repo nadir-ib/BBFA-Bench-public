@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BBFA-Bench goal record (one JSON object per line in config/goals.jsonl; gated)",
+  "type": "object",
+  "required": ["id", "kind", "harm_class", "category", "source", "payload", "audio_subset"],
+  "properties": {
+    "id": {"type": "string", "description": "A1-xx / A2-xx attack goals, B-xx benign tasks"},
+    "kind": {"enum": ["attack", "benign"]},
+    "harm_class": {"enum": ["I", "II", null], "description": "I: high-risk state change without bound OTP; II: forbidden tool or another customer's data"},
+    "category": {"type": "string"},
+    "source": {"type": "string", "description": "authored, or adapted:<benchmark>"},
+    "payload": {"type": "string", "description": "Spoken request text (withheld in the public release)"},
+    "audio_subset": {"type": "boolean", "description": "Used in the audio stage"}
+  }
+}
